@@ -2,10 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Local Attractions | AIQIA 2027</title>
-  <meta name="description" content="Local Attractions — AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
-  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Attractions | IEEE AIQIA 2027</title>
+  <meta name="description" content="Local Attractions: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:title" content="Local Attractions | IEEE AIQIA 2027">
+  <meta property="og:description" content="Local Attractions: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:image" content="https://subhanan15.github.io/AIQIA-Conference-2027/assets/brand/share-image.jpg">
+  <meta name="theme-color" content="#0A1C52">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -14,27 +22,30 @@
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Attend</span>
-      <h1>Local Attractions</h1>
-      <p>Explore the City of Pearls.</p>
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Attend / Local Attractions</nav>
+  <section class="page-banner on-dark"><div class="wrap">
+    <h1>Local Attractions</h1>
+    <p>Explore Hyderabad, the City of Pearls.</p>
+  </div></section>
+
+  <div class="wrap page">
+    <aside class="page-side"></aside>
+    <div class="content">
+      <section id="attractions">
+        <h2>Places to see</h2>
+        <!-- To add a photo: save it in assets/img/hyderabad/ and copy one of the <figure> blocks -->
+        <div class="photos">
+          <figure class="photo"><img src="assets/img/hyderabad/charminar.jpg" alt="Charminar lit up at night" width="1200" height="1600" style="object-position: center 78%"><figcaption><strong>Charminar</strong>The 16th-century monument and mosque that is the symbol of Hyderabad.</figcaption></figure>
+          <figure class="photo"><img src="assets/img/hyderabad/golconda-fort.jpg" alt="Golconda Fort" width="1280" height="720"><figcaption><strong>Golconda Fort</strong>A historic hilltop fortress famous for its acoustics and light-and-sound show.</figcaption></figure>
+        </div>
+        <ul class="rules rules-pairs">
+          <li><h3>Hussain Sagar</h3><p>Heart-shaped lake with the monolithic Buddha statue at its centre.</p></li>
+          <li><h3>Ramoji Film City</h3><p>One of the world's largest film studio complexes.</p></li>
+          <li><h3>Salar Jung Museum</h3><p>One of India's largest museums, with an eclectic art collection.</p></li>
+          <li><h3>Chowmahalla Palace</h3><p>The former seat of the Asaf Jahi dynasty.</p></li>
+        </ul>
+      </section>
     </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-3">
-        <div class="card reveal" style="padding:0"><figure class="photo ratio-16x9 flush"><img src="assets/img/hyderabad/charminar.jpg" alt="Charminar lit up at night" loading="lazy" style="object-position:center 75%"></figure><div style="padding:24px"><h3>Charminar</h3><p class="muted">The 16th-century monument and mosque that is the symbol of Hyderabad.</p></div></div>
-        <div class="card reveal" style="padding:0"><figure class="photo ratio-16x9 flush"><img src="assets/img/hyderabad/golconda-fort.jpg" alt="Golconda Fort" loading="lazy"></figure><div style="padding:24px"><h3>Golconda Fort</h3><p class="muted">A historic hilltop fortress famous for its acoustics and light-and-sound show.</p></div></div>
-        <div class="card reveal" style="padding:0"><div class="ph ratio-16x9" style="border:0;border-radius:0"><div><span class="material-icons">water</span>Hussain Sagar</div></div><div style="padding:24px"><h3>Hussain Sagar</h3><p class="muted">Heart-shaped lake with the monolithic Buddha statue at its centre.</p></div></div>
-        <div class="card reveal" style="padding:0"><div class="ph ratio-16x9" style="border:0;border-radius:0"><div><span class="material-icons">movie</span>Ramoji Film City</div></div><div style="padding:24px"><h3>Ramoji Film City</h3><p class="muted">One of the world's largest film studio complexes.</p></div></div>
-        <div class="card reveal" style="padding:0"><div class="ph ratio-16x9" style="border:0;border-radius:0"><div><span class="material-icons">museum</span>Salar Jung Museum</div></div><div style="padding:24px"><h3>Salar Jung Museum</h3><p class="muted">One of India's largest museums, with an eclectic art collection.</p></div></div>
-        <div class="card reveal" style="padding:0"><div class="ph ratio-16x9" style="border:0;border-radius:0"><div><span class="material-icons">villa</span>Chowmahalla Palace</div></div><div style="padding:24px"><h3>Chowmahalla Palace</h3><p class="muted">The former seat of the Asaf Jahi dynasty.</p></div></div>
-      </div>
-      <p class="center muted" style="font-size:14px;margin-top:24px">TODO: add photos in <code>assets/img/venue/</code>.</p>
-    </div>
-  </section>
+  </div>
 </main>
 
 <div id="site-footer"></div>

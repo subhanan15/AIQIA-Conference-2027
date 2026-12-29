@@ -2,10 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us | AIQIA 2027</title>
-  <meta name="description" content="Contact Us — AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
-  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | IEEE AIQIA 2027</title>
+  <meta name="description" content="Contact Us: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:title" content="Contact Us | IEEE AIQIA 2027">
+  <meta property="og:description" content="Contact Us: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:image" content="https://subhanan15.github.io/AIQIA-Conference-2027/assets/brand/share-image.jpg">
+  <meta name="theme-color" content="#0A1C52">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -14,57 +22,56 @@
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Get in touch</span>
-      <h1>Contact Us</h1>
-      <p>Questions about submissions, registration or sponsorship? We're here to help.</p>
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Contact Us</nav>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="split" style="align-items:start">
-        <div class="grid" style="gap:20px">
-          <div class="card contact-person reveal">
-            <span class="role">General Chair</span>
-            <h4>Dr. Rajanikanth Aluvalu</h4>
-            <p class="muted">Professor, Symbiosis International (Deemed University), Hyderabad, India</p>
-            <a href="mailto:director@sithyd.siu.edu.in"><span class="material-icons">mail</span>director@sithyd.siu.edu.in</a>
-            <a href="tel:+919978967155"><span class="material-icons">call</span>+91-9978967155</a>
+  <section class="page-banner on-dark"><div class="wrap">
+    <h1>Contact Us</h1>
+    <p>Questions about submissions, registration or sponsorship? We're here to help.</p>
+  </div></section>
+
+  <div class="wrap page">
+    <aside class="page-side"></aside>
+    <div class="content">
+      <section id="email">
+        <h2>Conference email</h2>
+        <p class="lead"><a data-email href="mailto:ieeeaiqia2027@sithyd.siu.edu.in">ieeeaiqia2027@sithyd.siu.edu.in</a></p>
+      </section>
+
+      <section id="chairs">
+        <h2>Conference chairs</h2>
+        <ul class="people people-lead">
+          <li><strong>Dr. Rajanikanth Aluvalu</strong><span class="role">General Chair</span><span>Professor, Symbiosis International (Deemed University), Hyderabad, India</span><a href="mailto:director@sithyd.siu.edu.in">director@sithyd.siu.edu.in</a><a href="tel:+919978967155">+91-9978967155</a></li>
+          <li><strong>Mr. Sai Prashanth Mallellu</strong><span class="role">Program Chair</span><span>Faculty of Engineering, Symbiosis International (Deemed University), Hyderabad, India</span><a href="mailto:saiprashanth@sithyd.siu.edu.in">saiprashanth@sithyd.siu.edu.in</a><a href="tel:+917093319953">+91-7093319953</a></li>
+        </ul>
+      </section>
+
+      <section id="address">
+        <h2>Address</h2>
+        <p data-text="address"></p>
+      </section>
+
+      <section id="message">
+        <h2>Send a message</h2>
+        <!-- Opens the visitor's email app with the message filled in. TODO: connect a form service if preferred. -->
+        <form class="form" id="contact-form">
+          <div class="form-row">
+            <label>Name<input name="name" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
           </div>
-          <div class="card contact-person reveal">
-            <span class="role">Program Chair</span>
-            <h4>Mr. Sai Prashanth Mallellu</h4>
-            <p class="muted">Faculty of Engineering, Symbiosis International (Deemed University), Hyderabad, India</p>
-            <a href="mailto:saiprashanth@sithyd.siu.edu.in"><span class="material-icons">mail</span>saiprashanth@sithyd.siu.edu.in</a>
-            <a href="tel:+917093319953"><span class="material-icons">call</span>+91-7093319953</a>
-          </div>
-          <div class="card contact-tile reveal"><div class="card-icon"><span class="material-icons">place</span></div><div><h4>Address</h4><span data-cfg="address"></span></div></div>
-        </div>
-        <div class="prose-card reveal">
-          <h3 style="color:var(--navy)">Send a message</h3>
-          <!-- TODO: connect to a form backend; currently opens the visitor's mail client. -->
-          <form class="form" id="contact-form">
-            <div class="row"><div><label for="c-name">Name</label><input id="c-name" required></div><div><label for="c-email">Email</label><input id="c-email" type="email" required></div></div>
-            <div><label for="c-subj">Subject</label><select id="c-subj"><option>Paper submission</option><option>Registration</option><option>Sponsorship</option><option>Visa</option><option>Other</option></select></div>
-            <div><label for="c-msg">Message</label><textarea id="c-msg" rows="5" required></textarea></div>
-            <div><button class="btn btn-primary" type="submit">Send</button></div>
-          </form>
-        </div>
-      </div>
-      <script>
-        document.getElementById("contact-form").addEventListener("submit", function (e) {
-          e.preventDefault();
-          var to = (window.AIQIA && window.AIQIA.email) || "";
-          var s = encodeURIComponent("[AIQIA 2027] " + document.getElementById("c-subj").value);
-          var b = encodeURIComponent(document.getElementById("c-msg").value + "\n\n— " + document.getElementById("c-name").value + " <" + document.getElementById("c-email").value + ">");
-          window.location.href = "mailto:" + to + "?subject=" + s + "&body=" + b;
-        });
-        document.addEventListener("DOMContentLoaded", function () { var a = document.querySelector('a[data-cfg="email"]'); if (a && window.AIQIA) a.href = "mailto:" + window.AIQIA.email; });
-      </script>
+          <label>Subject<select name="subject"><option>Paper submission</option><option>Registration</option><option>Sponsorship</option><option>Visa</option><option>Other</option></select></label>
+          <label>Message<textarea name="message" rows="6" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Open in email app</button>
+        </form>
+        <script>
+          document.getElementById("contact-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var f = new FormData(e.target);
+            location.href = "mailto:" + AIQIA.email +
+              "?subject=" + encodeURIComponent("[IEEE AIQIA 2027] " + f.get("subject")) +
+              "&body=" + encodeURIComponent(f.get("message") + "\n\n" + f.get("name") + " <" + f.get("email") + ">");
+          });
+        </script>
+      </section>
     </div>
-  </section>
+  </div>
 </main>
 
 <div id="site-footer"></div>

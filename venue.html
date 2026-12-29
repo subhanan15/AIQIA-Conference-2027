@@ -2,10 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Venue Information | AIQIA 2027</title>
-  <meta name="description" content="Venue Information — AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
-  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venue Information | IEEE AIQIA 2027</title>
+  <meta name="description" content="Venue Information: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:title" content="Venue Information | IEEE AIQIA 2027">
+  <meta property="og:description" content="Venue Information: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:image" content="https://subhanan15.github.io/AIQIA-Conference-2027/assets/brand/share-image.jpg">
+  <meta name="theme-color" content="#0A1C52">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -14,36 +22,36 @@
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Attend</span>
-      <h1>Venue Information</h1>
-      <p>How to reach the conference venue.</p>
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Attend / Venue Information</nav>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="split">
-        <div class="reveal">
-          <span class="eyebrow">Conference venue</span>
-          <h2 style="color:var(--navy)" data-cfg="venue">Symbiosis Institute of Technology (SIT), Hyderabad</h2>
-          <p data-cfg="address"></p>
-          <p>SIT Hyderabad, established in 2024, is a constituent institute of Symbiosis International University (SIU), Pune. <a href="index.html#about-sit">More about SIT Hyderabad →</a></p>
-          <h3 style="color:var(--navy);margin-top:28px">Getting there</h3>
-          <ul>
-            <li><strong>By air:</strong> Rajiv Gandhi International Airport (HYD) — distance/time TBA.</li>
-            <li><strong>By rail:</strong> Secunderabad / Hyderabad (Nampally) / Kacheguda stations — TBA.</li>
-            <li><strong>Local transport:</strong> App-based cabs are widely available. Conference shuttles — TBA.</li>
-          </ul>
-        </div>
-        <div class="reveal">
-          <!-- TODO: embed Google Maps iframe for the exact campus location -->
-          <figure class="photo ratio-4x3"><img src="assets/img/venue/sit-main-gate.jpg" alt="Main gate of the Symbiosis campus, Hyderabad" loading="lazy"></figure>
-        </div>
+  <section class="page-banner on-dark"><div class="wrap">
+    <h1>Venue Information</h1>
+    <p>How to reach the conference venue.</p>
+  </div></section>
+
+  <div class="wrap page">
+    <aside class="page-side"></aside>
+    <div class="content">
+      <section id="venue">
+        <h2 data-text="venue">Symbiosis Institute of Technology (SIT), Hyderabad</h2>
+        <p data-text="address"></p>
+        <p>SIT Hyderabad, established in 2024, is a constituent institute of Symbiosis International University (SIU), Pune. <a href="about.html#sit">More about SIT Hyderabad</a></p>
+      </section>
+
+      <div class="photos" style="margin-top: var(--s4)">
+        <figure class="photo"><img src="assets/img/venue/sit-main-gate.jpg" alt="Main gate of the Symbiosis campus, Hyderabad" width="1600" height="1200"><figcaption>Main gate</figcaption></figure>
+        <figure class="photo"><img src="assets/img/venue/sit-academic-block.jpg" alt="Academic block of Symbiosis Institute of Technology, Hyderabad" width="1600" height="1200"><figcaption>Academic block</figcaption></figure>
       </div>
+
+      <section id="getting-there">
+        <h2>Getting there</h2>
+        <!-- TODO: add distances and travel times, and a map of the exact campus location -->
+        <ul class="rules">
+          <li><h3>By air</h3><p>Rajiv Gandhi International Airport (HYD). Distance and travel time to be announced.</p></li>
+          <li><h3>By rail</h3><p>Secunderabad, Hyderabad (Nampally) and Kacheguda stations. Details to be announced.</p></li>
+          <li><h3>Local transport</h3><p>App-based cabs are widely available. Conference shuttles to be announced.</p></li>
+        </ul>
+      </section>
     </div>
-  </section>
+  </div>
 </main>
 
 <div id="site-footer"></div>

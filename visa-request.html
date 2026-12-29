@@ -2,10 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visa Letter Request | AIQIA 2027</title>
-  <meta name="description" content="Visa Letter Request — AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
-  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visa Letter Request | IEEE AIQIA 2027</title>
+  <meta name="description" content="Visa Letter Request: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:title" content="Visa Letter Request | IEEE AIQIA 2027">
+  <meta property="og:description" content="Visa Letter Request: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:image" content="https://subhanan15.github.io/AIQIA-Conference-2027/assets/brand/share-image.jpg">
+  <meta name="theme-color" content="#0A1C52">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -14,29 +22,32 @@
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Attend</span>
-      <h1>Visa Letter Request</h1>
-      <p>Request an official invitation letter for your visa application.</p>
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Attend / Visa Letter Request</nav>
+  <section class="page-banner on-dark"><div class="wrap">
+    <h1>Visa Letter Request</h1>
+    <p>Request an official invitation letter for your visa application.</p>
+  </div></section>
+
+  <div class="wrap page">
+    <aside class="page-side"></aside>
+    <div class="content">
+      <section id="request">
+        <h2>How to request a letter</h2>
+        <p>Invitation letters are issued only to registered participants. The processing time is to be announced.</p>
+        <p>Email the conference team with these details:</p>
+        <ul>
+          <li>Full name (as in passport)</li>
+          <li>Email</li>
+          <li>Passport number</li>
+          <li>Nationality</li>
+          <li>Paper ID (if author)</li>
+          <li>Registration ID</li>
+          <li>Affiliation and address</li>
+        </ul>
+        <!-- TODO: link a secure form here if one is created. -->
+        <div class="btn-row"><a class="btn btn-primary" data-email href="mailto:ieeeaiqia2027@sithyd.siu.edu.in?subject=%5BIEEE%20AIQIA%202027%5D%20Visa%20letter%20request&amp;body=Full%20name%20(as%20in%20passport)%3A%0AEmail%3A%0APassport%20number%3A%0ANationality%3A%0APaper%20ID%20(if%20author)%3A%0ARegistration%20ID%3A%0AAffiliation%20and%20address%3A%0A">Email your request</a></div>
+      </section>
     </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="prose-card narrow reveal" style="margin:0 auto">
-        <p>Invitation letters are issued only to registered participants. Please allow [TBA] working days for processing.</p>
-        <!-- TODO: wire this form to a backend (e.g. Google Form, Formspree, or a PHP handler on cPanel). It does not submit anywhere yet. -->
-        <form class="form" onsubmit="event.preventDefault();alert('Form not connected yet — see TODO in visa-request.html');">
-          <div class="row"><div><label for="v-name">Full name (as in passport)</label><input id="v-name" required></div><div><label for="v-email">Email</label><input id="v-email" type="email" required></div></div>
-          <div class="row"><div><label for="v-pass">Passport number</label><input id="v-pass" required></div><div><label for="v-nat">Nationality</label><input id="v-nat" required></div></div>
-          <div class="row"><div><label for="v-paper">Paper ID (if author)</label><input id="v-paper"></div><div><label for="v-reg">Registration ID</label><input id="v-reg" required></div></div>
-          <div><label for="v-aff">Affiliation &amp; address</label><textarea id="v-aff" rows="3"></textarea></div>
-          <div><button class="btn btn-primary" type="submit">Request Letter</button></div>
-        </form>
-      </div>
-    </div>
-  </section>
+  </div>
 </main>
 
 <div id="site-footer"></div>

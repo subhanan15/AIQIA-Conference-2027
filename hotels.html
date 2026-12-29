@@ -2,10 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hotel Information | AIQIA 2027</title>
-  <meta name="description" content="Hotel Information — AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
-  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Information | IEEE AIQIA 2027</title>
+  <meta name="description" content="Hotel Information: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:title" content="Hotel Information | IEEE AIQIA 2027">
+  <meta property="og:description" content="Hotel Information: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:image" content="https://subhanan15.github.io/AIQIA-Conference-2027/assets/brand/share-image.jpg">
+  <meta name="theme-color" content="#0A1C52">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -14,24 +22,29 @@
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Attend</span>
-      <h1>Hotel Information</h1>
-      <p>Recommended accommodation near the venue.</p>
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Attend / Hotel Information</nav>
+  <section class="page-banner on-dark"><div class="wrap">
+    <h1>Hotel Information</h1>
+    <p>Recommended accommodation near the venue.</p>
+  </div></section>
+
+  <div class="wrap page">
+    <aside class="page-side"></aside>
+    <div class="content">
+      <section id="hotels">
+        <h2>Partner hotels</h2>
+        <!-- TODO: replace each row with a confirmed hotel and link its name to its website -->
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th scope="col">Hotel</th><th scope="col">Distance from venue</th><th scope="col">Conference rate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hotel 1</th><td>To be announced</td><td>To be announced</td></tr>
+            <tr><th scope="row">Hotel 2</th><td>To be announced</td><td>To be announced</td></tr>
+            <tr><th scope="row">Hotel 3</th><td>To be announced</td><td>To be announced</td></tr>
+          </tbody>
+        </table></div>
+        <p class="table-note">Partner hotels and conference rates will be announced here.</p>
+      </section>
     </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="notice warn reveal" style="margin-bottom:40px"><span class="material-icons">info</span><div>Partner hotels and conference rates to be announced.</div></div>
-      <div class="grid grid-3">
-        <div class="card reveal" style="padding:0"><div class="ph ratio-16x9" style="border:0;border-radius:0"><div><span class="material-icons">hotel</span>Hotel photo</div></div><div style="padding:24px"><h3>Hotel 1</h3><p class="muted">Distance from venue: TBA<br>Conference rate: TBA</p><a class="card-link" href="#">Website <span class="material-icons">arrow_forward</span></a></div></div>
-        <div class="card reveal" style="padding:0"><div class="ph ratio-16x9" style="border:0;border-radius:0"><div><span class="material-icons">hotel</span>Hotel photo</div></div><div style="padding:24px"><h3>Hotel 2</h3><p class="muted">Distance from venue: TBA<br>Conference rate: TBA</p><a class="card-link" href="#">Website <span class="material-icons">arrow_forward</span></a></div></div>
-        <div class="card reveal" style="padding:0"><div class="ph ratio-16x9" style="border:0;border-radius:0"><div><span class="material-icons">hotel</span>Hotel photo</div></div><div style="padding:24px"><h3>Hotel 3</h3><p class="muted">Distance from venue: TBA<br>Conference rate: TBA</p><a class="card-link" href="#">Website <span class="material-icons">arrow_forward</span></a></div></div>
-      </div>
-    </div>
-  </section>
+  </div>
 </main>
 
 <div id="site-footer"></div>

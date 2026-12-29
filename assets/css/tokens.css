@@ -1,0 +1,55 @@
+/* ==========================================================================
+   AIQIA 2027 brand tokens
+   Source: brand/AIQIA27_Brand_Guide.pdf and brand/palette/AIQIA27_Palette.css
+   These are the only colours and the only font on the site. Do not add others.
+   ========================================================================== */
+@font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* Brand palette */
+  --deep-blue: #0E2E86;   /* headings, buttons */
+  --city-blue: #2F66D0;   /* links, section bands */
+  --sky: #6FA6EE;         /* text on dark, never text on white */
+  --haze: #B4D4F8;        /* light panels, text on dark */
+  --coral: #FF6B4A;       /* dates on dark and the Submit button only */
+  --ink: #14161B;         /* body text on light, text on coral */
+  --night: #0A1C52;       /* dark backgrounds */
+  --mist: #F4F6FB;        /* light backgrounds */
+  --slate: #5B6478;       /* captions */
+  --white: #FFFFFF;
+
+  /* Hairlines, tinted from the palette */
+  --line: color-mix(in srgb, var(--slate) 24%, white);
+  --line-on-dark: color-mix(in srgb, var(--haze) 28%, transparent);
+
+  /* Type: Bold for headings, SemiBold for subheadings, Regular for body */
+  --font: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --regular: 400;
+  --semibold: 600;
+  --bold: 700;
+
+  --text-s: 0.9375rem;
+  --text-m: 1.0625rem;
+  --text-l: 1.25rem;
+  --h3: 1.25rem;
+  --h2: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  --h1: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+
+  /* Space */
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2.5rem;
+  --s5: 4rem;
+  --section: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  --page-width: 120rem;  /* content runs edge to edge, up to this width */
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --nav-height: 3rem;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

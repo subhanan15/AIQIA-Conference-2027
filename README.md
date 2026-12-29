@@ -1,64 +1,74 @@
-# AIQIA 2027 — Conference Website
+# IEEE AIQIA 2027 website
 
-Website for the **First International Conference on Artificial Intelligence & Quantum: Innovations and Applications (AIQIA 2027)**,
-24–25 September 2027, Symbiosis Institute of Technology (SIT), Hyderabad — a hybrid conference.
+Website of the **First International Conference on Artificial Intelligence & Quantum: Innovations and Applications (IEEE AIQIA 2027)**,
+24–25 September 2027, Symbiosis Institute of Technology (SIT), Hyderabad, and online.
 
-- **Scope / page structure** follows the previous conference website hosted by SIT Hyderabad.
-- **Visual design:** Open Sans + Roboto, navy `#002855` / blue `#00629B` gradients, white sticky menu, pill buttons.
+Plain HTML, CSS and JavaScript. There is nothing to install or build.
 
-Plain static HTML/CSS/JS — no build step, no framework.
-
-## Structure
-
-```
-.
-├── index.html                   Home
-├── committee.html               Organizing committee
-├── call-for-papers.html         Scope + 8 technical tracks (accordion)
-├── instructions-for-authors.html
-├── review-manuscripts.html
-├── camera-ready.html
-├── important-dates.html         Timeline
-├── programs.html                Workshops, tutorials, forums… (#anchors) + schedule
-├── registration.html            Fee table
-├── venue.html / hotels.html / places.html / visa.html / visa-request.html
-├── sponsorship.html             Tiers + sponsor logos
-├── contact-us.html
-├── coming-soon.html / sitemap.html / 404.html
-├── assets/
-│   ├── css/style.css            All styles (design tokens at the top in :root)
-│   ├── fonts/                   Self-hosted Roboto, Open Sans, Material Icons (no Google Fonts needed)
-│   ├── js/config.js             ← Conference facts & links (dates, CMT link, email…)
-│   ├── js/main.js               Header/nav/footer (defined once), countdown, accordion, animations
-│   ├── img/logos/               AIQIA and Symbiosis logos
-│   ├── img/favicon.png          Browser-tab icon (from the AIQIA logo)
-│   ├── img/patterns/            Decorative SVG backgrounds
-│   ├── img/hero|committee|sponsors|venue/   Photo folders
-│   └── docs/                    CFP brochure PDF
-├── .htaccess                    Clean URLs (/committee → committee.html), custom 404
-└── .cpanel.yml                  cPanel deployment
-```
-
-## Editing
-
-| To change… | Edit |
-|---|---|
-| Dates, venue, CMT/registration links, email, socials | `assets/js/config.js` |
-| Menu items / footer | `NAV` and `footerHTML` in `assets/js/main.js` |
-| Colours / fonts | `:root` variables in `assets/css/style.css` |
-| Page content | the page's `.html` file |
-
-Search the repo for `TODO` and `TBA` to find every placeholder that still needs real content.
-
-### Adding images
-- **Committee:** square photo in `assets/img/committee/`, replace the `<span class="material-icons">person</span>` inside `.pic` with an `<img>`.
-- **Placeholders** (`<div class="ph …">`): replace the whole div with an `<img>`.
-- **Hero photo:** add `assets/img/hero/hero.jpg` and uncomment the photo rule under `.hero` in `style.css`.
-
-## Local preview
+## Preview
 
 ```bash
 python -m http.server 5173
 ```
 
-Then open http://localhost:5173. (Clean URLs like `/committee` only work on Apache via `.htaccess`; locally use `committee.html`.)
+Open http://localhost:5173. Pushing to `main` updates the public site.
+
+## What to edit
+
+| To change | Edit |
+|---|---|
+| Dates, submission and registration links, contact details, social accounts, header logos (`partners`), IEEE links in the top strip (`ieeeLinks`) | `assets/js/config.js` |
+| The menu (also builds breadcrumbs, side menus and the sitemap) | `nav` in `assets/js/config.js` |
+| Text on a page | that page's `.html` file |
+| Committee members | `committee.html`, one line per person |
+| Colours, font sizes, spacing | `assets/css/tokens.css` |
+| Header and footer layout | `assets/js/main.js` |
+
+Links left as `""` in `config.js` show as "coming soon" on the site. Search the project for `TODO` and
+`to be announced` to find details that are still missing.
+
+## Folders
+
+```
+*.html              One file per page. They stay at the top level so existing links keep working.
+assets/
+  js/config.js      Facts and links used across the site
+  js/main.js        Shared header, menu, breadcrumb, side menu, footer and behaviour
+  css/tokens.css    Brand colours, font, spacing
+  css/style.css     All styles, with an index at the top
+  brand/            Logo and skyline files the site loads
+  favicon/ fonts/
+  img/              venue, hyderabad, partners, sponsors, committee
+  docs/             Files to download, such as the brochure
+brand/              Brand guide and master files (see brand/README.md)
+_archive/           Local only, not in Git. The original brand zip.
+.htaccess .cpanel.yml .nojekyll    Hosting settings
+```
+
+## The page pattern
+
+Every inner page has the same parts, in this order:
+
+1. Header and menu (automatic)
+2. Night blue banner with breadcrumb (automatic), title and one-line summary
+3. Side menu on the left (automatic): pages in the same group, then the sections on this page
+4. Content on the right, made of `<section id="...">` blocks that each start with an `<h2>`
+5. Footer (automatic)
+
+Use these building blocks instead of inventing new ones:
+
+| Need | Use |
+|---|---|
+| Rows of facts | `<ul class="rules">`, with `rules-pairs` for two columns |
+| Table | `<div class="table-wrap"><table class="table">` |
+| Highlighted note | `<p class="notice">` |
+| People | `<ul class="people people-lead">` or `people-list` |
+| Photos | `<div class="photos"><figure class="photo">` |
+| Buttons | `btn btn-primary`, `btn btn-outline`. `btn-submit` (coral) is only for paper submission. |
+
+### Add a page
+
+1. Copy `visa.html` and rename it, for example `awards.html`.
+2. Change the `<title>`, descriptions, `<h1>` and summary, and set `<body data-page="awards">` to match the file name.
+3. Write the sections.
+4. Add it to `nav` in `assets/js/config.js`.

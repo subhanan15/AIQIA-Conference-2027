@@ -1,0 +1,5 @@
+# Local-only files
+_archive/
+.claude/launch.json
+.DS_Store
+Thumbs.db

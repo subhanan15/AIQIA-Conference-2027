@@ -1,1 +1,1 @@
-Place the Call-for-Papers brochure here as aiq2027-cfp-brochure.pdf (path set in assets/js/config.js).
+Put the Call for Papers brochure here, then set links.brochure in assets/js/config.js, for example "assets/docs/cfp-brochure.pdf".

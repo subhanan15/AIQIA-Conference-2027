@@ -2,10 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registration | AIQIA 2027</title>
-  <meta name="description" content="Registration — AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
-  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration | IEEE AIQIA 2027</title>
+  <meta name="description" content="Registration: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:title" content="Registration | IEEE AIQIA 2027">
+  <meta property="og:description" content="Registration: IEEE AIQIA 2027, First International Conference on Artificial Intelligence &amp; Quantum: Innovations and Applications, 24–25 September 2027, SIT Hyderabad.">
+  <meta property="og:image" content="https://subhanan15.github.io/AIQIA-Conference-2027/assets/brand/share-image.jpg">
+  <meta name="theme-color" content="#0A1C52">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -14,35 +22,47 @@
 <div id="site-header"></div>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Attend</span>
-      <h1>Registration</h1>
-      <p>Fees, policies and the registration portal.</p>
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Registration</nav>
+  <section class="page-banner on-dark"><div class="wrap">
+    <h1>Registration</h1>
+    <p>Fees, policies and the registration portal.</p>
+  </div></section>
+
+  <div class="wrap page">
+    <aside class="page-side"></aside>
+    <div class="content">
+      <section id="fees">
+        <h2>Registration fees</h2>
+        <!-- TODO: add the confirmed fees -->
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th scope="col">Category</th><th scope="col">Indian participants</th><th scope="col">Foreign participants</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Academician / Researcher</th><td>INR, to be announced</td><td>USD, to be announced</td></tr>
+            <tr><th scope="row">Student (UG / PG / PhD)</th><td>INR, to be announced</td><td>USD, to be announced</td></tr>
+            <tr><th scope="row">Industry Professional</th><td>INR, to be announced</td><td>USD, to be announced</td></tr>
+            <tr><th scope="row">Attendee (non-author)</th><td>INR, to be announced</td><td>USD, to be announced</td></tr>
+            <tr><th scope="row">Extra page (per page)</th><td>INR, to be announced</td><td>USD, to be announced</td></tr>
+          </tbody>
+        </table></div>
+        <p class="table-note">Early bird registration closes on <span data-date="earlybird">15 June 2027</span>.</p>
+        <div class="btn-row"><a class="btn btn-primary" data-link="register" data-pending="Registration opens soon">Register now</a></div>
+      </section>
+
+      <section id="included">
+        <h2>What's included</h2>
+        <p>Access to all sessions, conference kit, lunches and refreshments, and the banquet (in-person).</p>
+      </section>
+
+      <section id="author-policy">
+        <h2>Author policy</h2>
+        <p>Each accepted paper requires at least one full registration before the author registration deadline, <strong data-date="author">30 July 2027</strong>.</p>
+      </section>
+
+      <section id="payment">
+        <h2>Payment</h2>
+        <p>Payment modes and the refund and cancellation policy are to be announced.</p>
+      </section>
     </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="notice warn reveal" style="margin-bottom:40px"><span class="material-icons">info</span><div>Registration fees below are placeholders. Update amounts and the registration link (<code>registerUrl</code> in <code>assets/js/config.js</code>).</div></div>
-      <div class="table-wrap reveal"><table class="data">
-        <thead><tr><th>Category</th><th>Indian Participants</th><th>Foreign Participants</th></tr></thead>
-        <tbody>
-          <tr><td>Academician / Researcher</td><td>₹ TBA</td><td>$ TBA</td></tr>
-          <tr><td>Student (UG / PG / PhD)</td><td>₹ TBA</td><td>$ TBA</td></tr>
-          <tr><td>Industry Professional</td><td>₹ TBA</td><td>$ TBA</td></tr>
-          <tr><td>Attendee (non-author)</td><td>₹ TBA</td><td>$ TBA</td></tr>
-          <tr><td>Extra page (per page)</td><td>₹ TBA</td><td>$ TBA</td></tr>
-        </tbody>
-      </table></div>
-      <div class="grid grid-3" style="margin-top:48px">
-        <div class="card reveal"><div class="card-icon"><span class="material-icons">how_to_reg</span></div><h3>What's included</h3><p class="muted">Access to all sessions, conference kit, lunches and refreshments, and the banquet (in-person).</p></div>
-        <div class="card reveal"><div class="card-icon"><span class="material-icons">rule</span></div><h3>Author policy</h3><p class="muted">Each accepted paper requires at least one full registration before the author registration deadline.</p></div>
-        <div class="card reveal"><div class="card-icon"><span class="material-icons">receipt_long</span></div><h3>Payment</h3><p class="muted">Payment modes, refund and cancellation policy — TBA.</p></div>
-      </div>
-      <div class="center" style="margin-top:48px"><a class="btn btn-primary" data-cfg-href="registerUrl" href="#" target="_blank" rel="noopener"><span class="material-icons">app_registration</span>Register Now</a></div>
-    </div>
-  </section>
+  </div>
 </main>
 
 <div id="site-footer"></div>

@@ -1,0 +1,27 @@
+AIQIA 2027 colour palette
+
+Role         Name          HEX       RGB             Use
+Primary      Deep blue     #0E2E86   14, 46, 134     Bridge towers, headings, buttons
+Secondary    City blue     #2F66D0   47, 102, 208    Buildings, links, section bands
+Support      Sky           #6FA6EE   111, 166, 238   Buildings, charts, text on dark
+Support      Haze          #B4D4F8   180, 212, 248   Light panels, text on dark
+Accent       Coral         #FF6B4A   255, 107, 74    Dates and buttons only, used sparingly
+Text         Ink           #14161B   20, 22, 27      Logo name and body text on light
+Background   Night blue    #0A1C52   10, 28, 82      Dark backgrounds
+Background   Mist          #F4F6FB   244, 246, 251   Light backgrounds
+Neutral      Slate grey    #5B6478   91, 100, 120    Captions, borders
+
+Readable text pairs (body text needs at least 4.5:1)
+Ink on white            18.09:1
+Deep blue on white      11.97:1
+City blue on white      5.34:1
+White on Deep blue      11.97:1
+White on City blue      5.34:1
+White on Night blue     16.14:1
+Haze on Night blue      10.54:1
+Coral on Night blue     5.73:1
+Ink on Coral            6.42:1
+Slate grey on white     5.93:1
+
+Do not use as text on white: Sky (2.51:1), Haze, Coral (2.81:1).
+White text on Coral also fails. Use Ink on Coral.
