@@ -75,8 +75,8 @@ window.AIQIA = {
   importantDates: [
     { id: "call",       label: "Call for Papers",               text: "29 October 2026",         on: "2026-10-29", home: false },
     { id: "submission", label: "Paper Submission",              text: "30 May 2027",             on: "2027-05-30", home: true },
-    { id: "earlybird",  label: "Early Bird Registration",       text: "15 June 2027",            on: "2027-06-15", home: true },
     { id: "acceptance", label: "Acceptance",                    text: "30 June 2027",            on: "2027-06-30", home: true },
+    { id: "earlybird",  label: "Early Bird Registration",       text: "5 July 2027",             on: "2027-07-05", home: true },
     { id: "camera",     label: "Camera Ready Paper Submission", text: "30 July 2027",            on: "2027-07-30", home: true },
     { id: "author",     label: "Author Registration",           text: "30 July 2027",            on: "2027-07-30", home: true },
     { id: "conference", label: "Conference",                    text: "24–25 September 2027",    on: "2027-09-25", home: true, main: true }
