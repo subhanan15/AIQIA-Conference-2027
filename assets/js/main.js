@@ -117,7 +117,7 @@
   <footer class="site-footer"><div class="wrap">
     <div class="footer-main">
       <div>
-        <img src="assets/brand/logo-on-dark.svg" width="1407" height="199" alt="IEEE AIQIA 2027">
+        <img src="assets/brand/logo-stacked-on-dark.svg" width="1166" height="584" alt="IEEE AIQIA 2027">
         <p>${esc(C.fullName)}</p>
         <p>${C.dates}<br>${C.venue}</p>
       </div>
