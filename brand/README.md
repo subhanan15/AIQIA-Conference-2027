@@ -11,6 +11,7 @@ The master files. The website uses its own small copies in `assets/brand`, `asse
 | `artwork/` | Skyline and backgrounds |
 | `social/` | Profile pictures and logo images for sharing |
 | `source/` | Editable master file |
+| `identity/` | Identity guide (theme line, city drawings), landmark drawings and social media images |
 
 **Choosing a logo:** stacked is the main logo, horizontal is for headers and letterheads, the icon is for profile pictures.
 `Color-Light` goes on light backgrounds and `Color-Dark` on dark ones. On a photo, use `White` or `Black`.

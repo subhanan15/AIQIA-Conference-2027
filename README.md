@@ -19,6 +19,7 @@ Open http://localhost:5173. Pushing to `main` updates the public site.
 |---|---|
 | Dates, submission and registration links, contact details, social accounts, header logos (`partners`), IEEE links in the top strip (`ieeeLinks`) | `assets/js/config.js` |
 | The menu (also builds breadcrumbs, side menus and the sitemap) | `nav` in `assets/js/config.js` |
+| Theme line (`themeLine`) and full theme (`theme`), home page news (`news`), keynote speakers (`speakers`), IEEE policy links (`policyLinks`) | `assets/js/config.js` |
 | Text on a page | that page's `.html` file |
 | Committee members | `committee.html`, one line per person |
 | Colours, font sizes, spacing | `assets/css/tokens.css` |
@@ -37,6 +38,7 @@ assets/
   css/tokens.css    Brand colours, font, spacing
   css/style.css     All styles, with an index at the top
   brand/            Logo and skyline files the site loads
+  brand/city/       Drawn Hyderabad landmarks, the panorama and the track icons
   favicon/ fonts/
   img/              venue, hyderabad, partners, sponsors, committee
   docs/             Files to download, such as the brochure

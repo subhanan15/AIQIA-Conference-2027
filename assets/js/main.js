@@ -35,7 +35,7 @@
       ${C.ieeeLinks.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}
     </ul></div></div>
     <div class="identity"><div class="wrap">
-      <a class="identity-logo" href="index.html"><img src="assets/brand/logo-on-light.svg" width="1407" height="199" alt="IEEE AIQIA 2027 home"></a>
+      <a class="identity-logo" href="index.html"><img src="assets/brand/logo-stacked-on-light.svg" width="1166" height="584" alt="IEEE AIQIA 2027 home"></a>
       <div class="identity-text">
         <p class="identity-name">${esc(C.headerName)}</p>
         <p>${C.dates} | ${C.headerVenue}</p>
@@ -134,6 +134,7 @@
       <span>© ${new Date().getFullYear()} ${C.shortName}, organised by Symbiosis Institute of Technology, Hyderabad. All rights reserved.</span>
       <ul class="plain"><li><a href="sitemap.html">Sitemap</a></li><li><a href="contact-us.html">Contact</a></li><li><a href="sponsorship.html">Sponsorship</a></li></ul>
     </div>
+    <ul class="footer-policy plain">${C.policyLinks.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join("")}</ul>
   </div></footer>`;
 
   /* ---------- Values and links from config.js ----------
@@ -183,6 +184,39 @@
       };
       tick(); setInterval(tick, 1000);
     }
+  }
+
+  /* ---------- News and speakers (home) ---------- */
+  const news = $("[data-news]");
+  if (news) news.innerHTML = C.news.slice(0, 3).map((n) => {
+    const body = `<strong>${esc(n.date)}</strong><span>${esc(n.text)}</span>`;
+    return `<li>${n.href ? `<a href="${n.href}">${body}</a>` : `<div>${body}</div>`}</li>`;
+  }).join("");
+  const speakers = $("[data-speakers]");
+  if (speakers && C.speakers.length) {
+    speakers.closest("section").hidden = false;
+    speakers.innerHTML = C.speakers.map((s) => `<li>${s.photo ? `<img src="${s.photo}" alt="" loading="lazy">` : ""}
+      <h3>${esc(s.name)}</h3><p>${esc(s.role)}${s.org ? ", " + esc(s.org) : ""}</p>${s.talk ? `<p class="talk">${esc(s.talk)}</p>` : ""}</li>`).join("");
+  }
+
+  /* ---------- Hyderabad panorama (home): moves from the old city to the new one as you scroll,
+     until the visitor takes over ---------- */
+  const city = $(".city-scroll");
+  if (city) {
+    let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stop = () => { auto = false; };
+    ["pointerdown", "wheel", "touchstart", "keydown", "focusin"].forEach((e) => city.addEventListener(e, (ev) => {
+      if (e !== "wheel" || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) stop();
+    }, { passive: true }));
+    const travel = () => {
+      if (!auto) return;
+      const r = city.getBoundingClientRect(), seen = (innerHeight - r.top) / (innerHeight + r.height);
+      city.scrollLeft = (city.scrollWidth - city.clientWidth) * Math.min(1, Math.max(0, (seen - .2) / .6));
+    };
+    addEventListener("scroll", travel, { passive: true }); travel();
+    $$("[data-city]").forEach((b) => b.addEventListener("click", () => {
+      stop(); city.scrollBy({ left: +b.dataset.city * city.clientWidth * .7, behavior: auto === false && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }));
   }
 
   /* ---------- Links such as call-for-papers.html#track-3 open that track ---------- */

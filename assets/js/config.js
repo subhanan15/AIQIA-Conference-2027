@@ -6,7 +6,11 @@
 window.AIQIA = {
   shortName: "IEEE AIQIA 2027",
   fullName: "First International Conference on Artificial Intelligence & Quantum: Innovations and Applications",
-  headerName: "International Conference on Artificial Intelligence & Quantum: Innovations and Applications", // beside the logo in the header
+  headerName: "IEEE International Conference on Artificial Intelligence & Quantum: Innovations and Applications", // beside the logo in the header
+  /* Theme. "themeLine" is the short line used as the headline; "theme" is the full official theme. */
+  themeLine: "Many states. One family.",
+  theme: "Intelligence Beyond Boundaries: AI, Quantum and Digital Innovation for Vasudhaiva Kutumbakam",
+
   dates: "24–25 September 2027",
   startsAt: "2027-09-24T09:00:00+05:30", // countdown target, India time
   headerVenue: "Symbiosis International University, Hyderabad Campus", // under the name in the header
@@ -37,6 +41,26 @@ window.AIQIA = {
     { label: "IEEE Spectrum", href: "https://spectrum.ieee.org/" },
     { label: "More Sites", href: "https://www.ieee.org/sitemap.html" }
   ],
+
+  /* Policy links in the footer, the same on every IEEE conference site. */
+  policyLinks: [
+    { label: "Accessibility", href: "https://www.ieee.org/accessibility_statement.html" },
+    { label: "Nondiscrimination Policy", href: "https://www.ieee.org/about/corporate/governance/p9-26.html" },
+    { label: "IEEE Ethics Reporting", href: "http://www.ieee-ethics-reporting.org" },
+    { label: "IEEE Privacy Policy", href: "https://www.ieee.org/security-privacy.html" },
+    { label: "Terms", href: "https://www.ieee.org/about/help/site-terms-conditions.html" }
+  ],
+
+  /* News on the home page, newest first. The first three are shown. "href" is optional. */
+  news: [
+    { date: "Open now", text: "Submit your paper on Microsoft CMT by 30 May 2027.", href: "instructions-for-authors.html#submission" },
+    { date: "29 October 2026", text: "The Call for Papers is out, with five tracks.", href: "call-for-papers.html" },
+    { date: "Travelling to India?", text: "Check the visa rules early and plan your letter request.", href: "visa.html" }
+  ],
+
+  /* Keynote speakers. The section on the home page stays hidden until there is at least one.
+     { name: "", role: "", org: "", talk: "", photo: "assets/img/speakers/name.jpg" } */
+  speakers: [],
 
   /* Logos in the header, left to right. "height" is in pixels and keeps them visually balanced. */
   partners: [
@@ -77,7 +101,8 @@ window.AIQIA = {
       { label: "Hotel Information", href: "hotels.html" },
       { label: "Local Attractions", href: "places.html" },
       { label: "Visa Information", href: "visa.html" },
-      { label: "Visa Letter Request", href: "visa-request.html" }
+      { label: "Visa Letter Request", href: "visa-request.html" },
+      { label: "Questions and Answers", href: "faq.html" }
     ] },
     { label: "Sponsorship", href: "sponsorship.html" },
     { label: "Contact", href: "contact-us.html" }
