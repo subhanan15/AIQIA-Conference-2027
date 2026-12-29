@@ -123,14 +123,21 @@ a:hover { text-decoration-thickness: 2px; }
 .countdown { display: flex; gap: clamp(1.25rem, 3vw, 2rem); margin-top: var(--s4); }
 .countdown b { display: block; min-width: 1.25em; font-size: 2.25rem; font-weight: var(--bold); line-height: 1; font-variant-numeric: tabular-nums; }
 .countdown span { font-size: .9375rem; color: var(--haze); }
-.hero-photo { position: relative; overflow: hidden; }
-.hero-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 53%; }
+.hero-slides { position: relative; isolation: isolate; aspect-ratio: 16 / 9; }
+.hero-photo { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 1.2s ease-in-out, visibility 0s 1.2s; }
+.hero-photo.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; }
+.slide-controls { position: absolute; right: 0; bottom: 1.55rem; z-index: 2; display: flex; padding-inline: .375rem; background: rgb(10 28 82 / .8); pointer-events: auto; }
+.slide-controls button { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; background: none; color: var(--white); cursor: pointer; }
+.slide-controls i { display: block; width: 1.25rem; height: 3px; background: var(--sky); }
+.slide-controls [aria-current="true"] i { height: 7px; background: var(--white); }
+.slide-controls svg { width: 1rem; height: 1rem; fill: currentColor; }
+@media (max-width: 60rem) { .slide-controls { top: 0; bottom: auto; } }  /* long photo credits take two lines on phones */
 .hero-photo figcaption { position: absolute; right: 0; bottom: 0; z-index: 1; padding: .25rem .625rem; background: rgb(10 28 82 / .8); font-size: .75rem; line-height: 1.4; }
 .hero-photo a { color: inherit; }
 @media (min-width: 60.01rem) {  /* photo sits to the right, night blue fades in behind the text */
-  .hero-photo { position: absolute; inset: 0 0 0 22%; overflow: visible; }
-  .hero-photo img { height: 100%; aspect-ratio: auto; }
-  .hero-photo::after { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(90deg, var(--night) 4px, rgb(10 28 82 / .84) 16%, rgb(10 28 82 / .55) 32%, rgb(10 28 82 / 0) 56%); }
+  .hero-slides { position: absolute; inset: 0 0 0 22%; aspect-ratio: auto; }
+  .hero-slides::after { content: ""; position: absolute; z-index: 1; pointer-events: none; inset: 0 0 0 -2px; background: linear-gradient(90deg, var(--night) 4px, rgb(10 28 82 / .86) max(16%, 11rem), rgb(10 28 82 / .72) max(30%, 22rem), rgb(10 28 82 / 0) max(56%, 38rem)); }  /* the rem values follow the text, so it stays readable on small laptops */
   .hero .wrap { display: flex; flex-direction: column; justify-content: center; min-height: clamp(38rem, 38vw, 48rem); pointer-events: none; }
   .hero .wrap a { pointer-events: auto; }
 }
@@ -294,7 +301,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--sky); outli
 
 /* 12 Motion + print ------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-photo img { transform-origin: left center; animation: settle 1.6s var(--ease) both; }  /* from the left, so it never slides out of the shading */
+  .hero-photo:first-child img { transform-origin: left center; animation: settle 1.6s var(--ease) both; }  /* from the left, so it never slides out of the shading */
   .js .reveal { opacity: 0; transform: translateY(1.25rem); }
   .js .reveal.is-in { opacity: 1; transform: none; transition: opacity .6s ease-out, transform .6s var(--ease); }
 }
@@ -323,7 +330,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--sky); outli
   .news-list li > * { padding: 1rem 0; }
 }
 
-.theme-many { background: var(--night); }
+.theme-many { position: relative; overflow: hidden; background: var(--night); }
+.theme-many .wrap { position: relative; }
+.theme-waves { position: absolute; inset: 0; width: 100%; height: 100%; }  /* drawn in main.js */
 .theme-many .split { align-items: center; }
 .theme-many h2 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); line-height: 1.02; letter-spacing: -.02em; }
 .theme-full { max-width: 30em; font-size: var(--text-l); font-weight: var(--semibold); line-height: 1.4; color: var(--haze); }

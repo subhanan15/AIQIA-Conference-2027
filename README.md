@@ -20,13 +20,14 @@ Open http://localhost:5173. Pushing to `main` updates the public site.
 | Dates, submission and registration links, contact details, social accounts, header logos (`partners`), IEEE links in the top strip (`ieeeLinks`) | `assets/js/config.js` |
 | The menu (also builds breadcrumbs, side menus and the sitemap) | `nav` in `assets/js/config.js` |
 | Theme line (`themeLine`) and full theme (`theme`), home page news (`news`), keynote speakers (`speakers`), IEEE policy links (`policyLinks`) | `assets/js/config.js` |
+| Home page slideshow | `data-slides` in `index.html`, one `<figure>` per photo. Always keep the photo credit |
 | Text on a page | that page's `.html` file |
 | Committee members | `committee.html`, one line per person |
 | Colours, font sizes, spacing | `assets/css/tokens.css` |
 | Header and footer layout | `assets/js/main.js` |
 
 After changing a file in `assets/css` or `assets/js`, change the version number after `?v=` in every `.html` file
-(find `?v=20261230c`, replace all with the new date). Otherwise returning visitors may see the old header or styles for a while.
+(find `?v=20261230d`, replace all with the new date). Otherwise returning visitors may see the old header or styles for a while.
 
 Links left as `""` in `config.js` show as "coming soon" on the site. Search the project for `TODO` and
 `to be announced` to find details that are still missing.

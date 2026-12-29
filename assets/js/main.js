@@ -186,6 +186,92 @@
     }
   }
 
+  /* ---------- Photo slideshow (home) ----------
+     Changes every 6 seconds. Visitors can pause it or pick a photo. It does not start by itself for people
+     who asked for less motion or are saving data. */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const slides = $("[data-slides]");
+  if (slides) {
+    const photos = $$(".hero-photo", slides), icon = { pause: "M3 2h4v12H3zM9 2h4v12H9z", play: "M4 2l10 6-10 6z" };
+    let now = 0, wanted = 0, timer, playing = !calm.matches && !navigator.connection?.saveData;
+    const load = (i) => {
+      const img = $("img", photos[i]);
+      if (!img.src) { img.srcset = img.dataset.srcset; img.src = img.dataset.src; }
+      return img.decode();
+    };
+    const bar = document.createElement("div");
+    bar.className = "slide-controls"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Photo slideshow");
+    bar.innerHTML = `<button type="button"></button>` + photos.map((p, i) => `<button type="button" aria-label="Show photo ${i + 1} of ${photos.length}"><i></i></button>`).join("");
+    const [toggle, ...dots] = $$("button", bar);
+    const paint = () => {
+      dots.forEach((d, i) => d.setAttribute("aria-current", String(i === now)));
+      toggle.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
+      toggle.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${playing ? icon.pause : icon.play}"/></svg>`;
+    };
+    const queue = () => {
+      clearTimeout(timer);
+      if (playing) timer = setTimeout(() => document.hidden ? queue() : show((now + 1) % photos.length), 6000);
+    };
+    const show = async (i) => {
+      wanted = i; clearTimeout(timer);
+      await load(i).catch(() => {});
+      if (wanted !== i) return;
+      if ($("img", photos[i]).naturalWidth) photos.forEach((p, k) => p.classList.toggle("is-on", k === i));
+      now = i; paint(); queue();  // a photo that failed to load is skipped
+    };
+    toggle.addEventListener("click", () => { playing = !playing; paint(); queue(); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { playing = false; show(i); }));
+    slides.append(bar); paint(); queue();
+  }
+
+  /* ---------- Theme background (home) ----------
+     Waves leave the three circles: AI, Quantum and Digital innovation. A dot appears wherever two waves meet. */
+  const waves = $(".theme-waves");
+  if (waves) {
+    const area = waves.parentElement, ctx = waves.getContext("2d"), GAP = 52, SPEED = 7;  // px, px per second
+    let W, H, R, centres, frame, last = 0, shift = 0;
+    const measure = () => {
+      const a = area.getBoundingClientRect(), art = $(".theme-art", area).getBoundingClientRect(), k = art.width / 520, d = Math.min(devicePixelRatio || 1, 2);
+      W = a.width; H = a.height; R = 150 * k;
+      waves.width = W * d; waves.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      centres = [[185, 165], [335, 165], [260, 300]].map(([x, y]) => [art.left - a.left + x * k, art.top - a.top + y * k]);
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const reach = Math.hypot(W, H), rings = [];
+      const alpha = (r) => Math.min(1, (r - R) / GAP) * Math.max(.16, 1 - (r - R) / (reach * .55));
+      for (let r = R + shift; r < reach; r += GAP) rings.push(r);
+      ctx.lineWidth = 1.25; ctx.strokeStyle = "#2F66D0";
+      for (const r of rings) {
+        ctx.globalAlpha = .5 * alpha(r);
+        for (const [x, y] of centres) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); }
+      }
+      ctx.fillStyle = "#6FA6EE";
+      for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) {
+        const [ax, ay] = centres[a], [bx, by] = centres[b], dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy);
+        for (const p of rings) for (const q of rings) {
+          if (Math.abs(p - q) >= d) continue;
+          const t = (p * p - q * q + d * d) / (2 * d), h = Math.sqrt(Math.max(0, p * p - t * t));
+          ctx.globalAlpha = .8 * Math.min(alpha(p), alpha(q));
+          for (const s of [1, -1]) {
+            const x = ax + (t * dx - s * h * dy) / d, y = ay + (t * dy + s * h * dx) / d;
+            if (x > -3 && y > -3 && x < W + 3 && y < H + 3) { ctx.beginPath(); ctx.arc(x, y, 2, 0, 7); ctx.fill(); }
+          }
+        }
+      }
+    };
+    const run = (t) => {
+      frame = requestAnimationFrame(run);
+      if (t - last < 33) return;
+      shift = (shift + Math.min(t - last, 100) / 1000 * SPEED) % GAP; last = t; draw();
+    };
+    new ResizeObserver(() => { measure(); draw(); }).observe(area);
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(frame);
+      if (e.isIntersecting && !calm.matches) frame = requestAnimationFrame(run);
+    }).observe(area);
+  }
+
   /* ---------- News and speakers (home) ---------- */
   const news = $("[data-news]");
   if (news) news.innerHTML = C.news.slice(0, 3).map((n) => {
