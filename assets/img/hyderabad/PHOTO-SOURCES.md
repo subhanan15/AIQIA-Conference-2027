@@ -5,7 +5,7 @@
 | File | Source | Credit |
 |---|---|---|
 | `hitec-city-aerial-1280.webp`, `hitec-city-aerial-2560.webp` | https://commons.wikimedia.org/wiki/File:Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg | iMahesh, CC BY-SA 4.0, resized |
-| `charminar-night-1280.webp`, `charminar-night-2560.webp` | https://commons.wikimedia.org/wiki/File:Charminar_night_view_in_Hyderabad_31.jpg | Tarunsamanta, CC BY-SA 4.0, resized |
+| `charminar-1280.webp`, `charminar-2560.webp` | https://commons.wikimedia.org/wiki/File:Char_Minar_1.jpg | Rangan Datta Wiki, CC BY-SA 4.0, cropped and resized |
 | `chowmahalla-palace-1280.webp`, `chowmahalla-palace-2560.webp` | https://commons.wikimedia.org/wiki/File:Chowmahalla_Palace_01.jpg | Bernard Gagnon, CC BY-SA 3.0, resized |
 | `hussain-sagar-sunset-1280.webp`, `hussain-sagar-sunset-2560.webp` | https://commons.wikimedia.org/wiki/File:Dr_B_R_Ambedkar_Telangana_State_Secretariat_at_Hussain_Sagar_Lake_in_Sunset_(29301).jpg | Kavali Chandrakanth KCK, CC BY-SA 4.0, resized |
 | `durgam-cheruvu-night-1280.webp`, `durgam-cheruvu-night-2560.webp` | https://commons.wikimedia.org/wiki/File:Long_Exposure_of_Cable_bridge_on_Durgam_Cheruvu.jpg | iMahesh, CC BY-SA 4.0, resized |
