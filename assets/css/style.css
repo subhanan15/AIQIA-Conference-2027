@@ -197,6 +197,7 @@ a:hover { text-decoration-thickness: 2px; }
 .theme a { color: var(--white); }
 .closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); }
 .closing p { margin-top: .5rem; font-size: var(--text-l); color: var(--haze); }
+.closing.updates p { max-width: 38rem; color: var(--slate); }
 @media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); } }
 
 /* 7 Rule lists: the ruled rows from the brand poster ----------------------- */

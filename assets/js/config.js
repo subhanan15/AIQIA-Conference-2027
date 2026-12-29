@@ -23,7 +23,8 @@ window.AIQIA = {
     submit: "https://cmt3.research.microsoft.com/AIQIA2027/Submission/Index", // Microsoft CMT. Keep "/Index": the address without it gives an error
     register: "",     // registration portal
     brochure: "",     // add the PDF to assets/docs/, then write "assets/docs/your-file.pdf"
-    reviewerForm: ""  // "Call for Reviewers" form
+    reviewerForm: "", // "Call for Reviewers" form
+    mailingList: "https://forms.gle/ZpF471WNtqPgsEfL8" // "Join our mailing list": the Google Form link now, the IEEE list later
   },
 
   /* Conference email: footer, contact page and form, visa letter request. The phone is the Program Chair's. */

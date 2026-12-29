@@ -127,6 +127,7 @@
         <li>${C.address}</li>
         <li><a href="mailto:${C.email}">${C.email}</a></li>
         <li><a href="tel:${C.phone.replace(/-/g, "")}">${C.phone}</a></li>
+        ${C.links.mailingList ? `<li><a href="${C.links.mailingList}">Join our mailing list</a></li>` : ""}
         ${socials.map(([name, url]) => `<li><a href="${url}">${name}</a></li>`).join("")}
       </ul></div>
     </div>
