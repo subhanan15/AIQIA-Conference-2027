@@ -294,7 +294,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--sky); outli
 
 /* 12 Motion + print ------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-photo img { animation: settle 1.6s var(--ease) both; }
+  .hero-photo img { transform-origin: left center; animation: settle 1.6s var(--ease) both; }  /* from the left, so it never slides out of the shading */
   .js .reveal { opacity: 0; transform: translateY(1.25rem); }
   .js .reveal.is-in { opacity: 1; transform: none; transition: opacity .6s ease-out, transform .6s var(--ease); }
 }
