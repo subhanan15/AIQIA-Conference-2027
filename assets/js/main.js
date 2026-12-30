@@ -165,10 +165,14 @@
   const endOf = (d) => new Date(d.on + "T23:59:59-12:00").getTime(); // end of day, Anywhere on Earth
   const next = C.importantDates.find((d) => endOf(d) >= today);
   const state = (d) => (endOf(d) < today ? "is-past" : d.main ? "is-main" : "");
-  const tag = (d) => (d === next && !d.main ? '<span class="tag">Next</span>' : "");
+  const isNext = (d) => d.on === next?.on;  // two deadlines can share a day
+  const tag = (d) => (isNext(d) && !d.main ? '<span class="tag">Next</span>' : "");
   const homeDates = $("[data-dates=home]"), allDates = $("[data-dates=all]");
   if (homeDates) homeDates.innerHTML = C.importantDates.filter((d) => d.home).map((d) => `<div class="${state(d)}"><dt>${d.label}</dt><dd>${d.text}${tag(d)}</dd></div>`).join("");
-  if (allDates) allDates.innerHTML = C.importantDates.map((d) => `<tr class="${state(d)}"><th scope="row">${d.label}${tag(d)}</th><td>${d.text}</td></tr>`).join("");
+  // Timeline: a tick for dates that have passed, "Next" on the one coming up
+  if (allDates) allDates.innerHTML = C.importantDates.map((d) => `<li class="${state(d)}${isNext(d) ? " is-next" : ""}">
+    <i class="timeline-dot" aria-hidden="true">${endOf(d) < today ? '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>' : ""}</i>
+    <div><b class="timeline-date">${d.text}</b><span class="timeline-label">${d.label}${tag(d)}${endOf(d) < today ? '<span class="sr-only"> (passed)</span>' : ""}</span></div></li>`).join("");
 
   /* ---------- Countdown ---------- */
   const clock = $("[data-countdown]");

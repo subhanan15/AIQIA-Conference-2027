@@ -27,7 +27,7 @@ Open http://localhost:5173. Pushing to `main` updates the public site.
 | Header and footer layout | `assets/js/main.js` |
 
 After changing a file in `assets/css` or `assets/js`, change the version number after `?v=` in every `.html` file
-(find `?v=20261230e`, replace all with the new date). Otherwise returning visitors may see the old header or styles for a while.
+(find `?v=20261231a`, replace all with the new date). Otherwise returning visitors may see the old header or styles for a while.
 
 Links left as `""` in `config.js` show as "coming soon" on the site. Search the project for `TODO` and
 `to be announced` to find details that are still missing.

@@ -220,6 +220,33 @@ a:hover { text-decoration-thickness: 2px; }
 .dates dd { margin: 0; font-size: var(--text-l); font-weight: var(--semibold); line-height: 1.35; }
 .dates .is-past dd { color: var(--slate); font-weight: var(--regular); }
 .tag { display: inline-block; margin-left: .625rem; padding: .15rem .5rem; background: var(--haze); color: var(--night); font-size: .8125rem; font-weight: var(--semibold); line-height: 1.4; vertical-align: .1em; white-space: nowrap; }
+
+/* Timeline of important dates: left and right of a centre line, one column on phones */
+.timeline { margin: 0; padding: 0; list-style: none; }
+.timeline li { position: relative; display: grid; grid-template-columns: 1fr 1.875rem 1fr; column-gap: 1rem; padding-bottom: var(--s4); }
+.timeline li::before { content: ""; position: absolute; top: 1rem; bottom: -1rem; left: calc(50% - 2px); width: 4px; background: var(--haze); }
+.timeline li.is-past::before { background: var(--city-blue); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li:last-child::before { content: none; }
+.timeline-dot { position: relative; grid-column: 2; grid-row: 1; width: 1.875rem; height: 1.875rem; margin-top: .125rem; background: var(--white); border: 4px solid var(--city-blue); border-radius: 50%; outline: 4px solid var(--white); }
+.is-past .timeline-dot, .is-main .timeline-dot { background: var(--city-blue); }
+.is-next .timeline-dot { background: radial-gradient(circle, var(--city-blue) 38%, var(--white) 42%); }
+.timeline-dot svg { display: block; width: 100%; fill: none; stroke: var(--white); stroke-width: 2.5; }
+.timeline li > div { grid-column: 1; grid-row: 1; text-align: right; }
+.timeline li:nth-child(even) > div { grid-column: 3; text-align: left; }
+.timeline-date { display: inline-block; padding: .25rem 1.125rem; background: var(--deep-blue); border-radius: 2rem 0 0 2rem; color: var(--white); font-size: var(--text-l); font-weight: var(--bold); line-height: 1.4; }
+.timeline li:nth-child(even) .timeline-date { border-radius: 0 2rem 2rem 0; }
+.is-main .timeline-date { background: var(--city-blue); }
+.timeline-label { display: block; margin-top: .5rem; font-size: var(--text-l); font-weight: var(--semibold); line-height: 1.35; }
+.timeline .is-past .timeline-label { color: var(--slate); }
+.timeline + .table-note { margin-top: var(--s4); }
+@media (max-width: 44rem) {
+  .timeline li { grid-template-columns: 1.875rem 1fr; }
+  .timeline li::before { left: calc(.9375rem - 2px); }
+  .timeline-dot { grid-column: 1; }
+  .timeline li > div, .timeline li:nth-child(even) > div { grid-column: 2; text-align: left; }
+  .timeline .timeline-date { border-radius: 0 2rem 2rem 0; }
+}
 .track-links a { display: grid; grid-template-columns: 2.25rem 1fr; color: var(--ink); text-decoration: none; }
 .track-links b { font-size: 1.375rem; line-height: 1.3; color: var(--city-blue); }
 .track-links h3 { font-size: 1.125rem; }
@@ -235,9 +262,6 @@ p + .table-wrap { margin-top: var(--s2); }
 .table-fees { min-width: 44rem; }
 .table-fees td { white-space: nowrap; }
 .table-fees thead tr:first-child th[colspan] { padding-bottom: 0; border-bottom: 0; }
-.table .is-past { color: var(--slate); }
-.table .is-past th { font-weight: var(--regular); }
-.table .is-main th, .table .is-main td { background: var(--mist); color: var(--deep-blue); font-weight: var(--bold); }
 .table-note { margin-top: var(--s2); font-size: var(--text-s); color: var(--slate); }
 .notice { max-width: 44rem; padding: 1.125rem 1.375rem; background: var(--mist); border-left: 4px solid var(--city-blue); }
 .content > .notice { margin-bottom: var(--s4); }
